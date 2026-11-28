@@ -1,6 +1,3 @@
-## Diagrama de Classes
-
---
 
 # Diagrama de Classes do Sistema
 
@@ -11,11 +8,11 @@ classDiagram
         -int id
         +String nome
         -String email
-        -int idade
-        -Data data_nascimento
+        -Date data_nascimento
         -String senha_hash
 
-        +fazer_login(senha_hash) bool
+        +perfil() string
+        +fazer_login(senha) bool
         +atualizar_perfil() void
         +ver_perfil() void
         +recuperar_senha() void
@@ -24,26 +21,55 @@ classDiagram
     }
 
     class Cliente{
-        -float dinheiro
-        +inserir_dinheiro(dinheiro) void
+        -float saldo
+        +perfil() string
+        +inserir_saldo(saldo) void
         +realizar_compra() bool
     }
 
      class Distribuidor{
-        +String nome_empresa
-        -float dinheiro
-        +publicar_jogo(Jogo) void
-        +retirar_dinheiro(dinheiro) void
+        -String nome_empresa
+        -float saldo
+        -List~Jogo~ jogos_publicados
+        +perfil() string
+        +publicar_jogo(jogo) void
+        +retirar_saldo(saldo) void
     }
 
     
      class Administrador{
-        +aprovarJogo(jogo) void
-        +removerJogo(jogo) void
-        +bloquearUsuario(usuario) void
+        +perfil() string
+        +aprovar_jogo(jogo) void
+        +remover_jogo(jogo) void
+        +bloquear_usuario(usuario) void
     }
 
+    class Jogo{
+        -int id
+        -String titulo
+        +float preco
+        +StatusJogo status
+        -String descricao
+        +int classificacao_indicativa
+        +float tam_mb
+        -List~Categoria~ categorias
+        +exibir_detalhes() void
+        +adicionar_categoria(categoria) void
+        +remover_categoria(categoria) void
+    }
+
+    class Categoria{
+        -int id
+        -String nome
+
+    }
+
+    %% Heranças de Usuário
     Usuario <|-- Cliente
     Usuario <|-- Distribuidor
     Usuario <|-- Administrador
+
+    %% Relacionamentos entre as classes
+    Jogo "*" --> "1..*" Categoria : possui
+    Distribuidor "1" --> "*" Jogo : publica
 ```
