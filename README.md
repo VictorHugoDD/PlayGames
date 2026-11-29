@@ -42,25 +42,30 @@ O **PlayGames** é uma loja virtual fictícia de jogos digitais, inspirada em pl
 
 **Usuário**
 * [ ] Cadastro e login com senha protegida por hash
-* [ ] Perfis de **Cliente** e **Administrador**
+* [ ] Perfis de **Cliente**, **Distribuidor** e **Administrador**
 
 **Catálogo**
-* [ ] Listagem de jogos
+* [ ] Listagem de jogos aprovados
 * [ ] Busca por nome
-* [ ] Filtro por gênero
+* [ ] Filtro por categoria
 * [ ] Página de detalhes do jogo
 
 **Compra**
 * [ ] Carrinho de compras (adicionar e remover jogos)
-* [ ] Checkout com pagamento simulado (Pix, cartão e boleto)
+* [ ] Checkout com pagamento direto simulado (Pix e cartão)
 * [ ] Histórico de pedidos
 
 **Biblioteca**
 * [ ] Lista dos jogos adquiridos pelo usuário
 
+**Distribuidor**
+* [ ] Cadastro, edição e remoção dos próprios jogos
+* [ ] Envio do jogo para aprovação
+
 **Administração**
-* [ ] Cadastro, edição e remoção de jogos (CRUD)
-* [ ] Cadastro de gêneros
+* [ ] Aprovação ou rejeição de jogos
+* [ ] Remoção de jogos e bloqueio de usuários
+* [ ] Cadastro de categorias
 
 ### 🔜 Versão 2 (após o MVP)
 
@@ -85,13 +90,24 @@ O **PlayGames** é uma loja virtual fictícia de jogos digitais, inspirada em pl
 1. Um jogo não pode ser adquirido duas vezes pela mesma conta.
 2. O carrinho vazio não pode ser finalizado.
 3. O preço de um jogo não pode ser negativo.
-4. Apenas administradores podem gerenciar o catálogo.
-5. Um jogo só entra na biblioteca depois da aprovação do pagamento.
-6. Senhas nunca são armazenadas em texto puro.
+4. Apenas distribuidores cadastram jogos, e só podem editar os próprios.
+5. Apenas administradores aprovam, rejeitam ou removem jogos e bloqueiam usuários.
+6. Um jogo só aparece no catálogo se estiver aprovado e ativo.
+7. Todo jogo precisa ter pelo menos uma categoria.
+8. Um jogo só entra na biblioteca depois da aprovação do pagamento.
+9. Senhas nunca são armazenadas em texto puro.
 
 ### 🧱 Principais Entidades
 
-`Usuario` (`Cliente`, `Administrador`) · `Jogo` · `Genero` · `Carrinho` · `ItemCarrinho` · `Pedido` · `Pagamento` (`PagamentoPix`, `PagamentoCartao`, `PagamentoBoleto`) · `Biblioteca`
+`Usuario` (`Cliente`, `Distribuidor`, `Administrador`) · `Jogo` · `Categoria` · `Carrinho` · `Pedido` · `ItemPedido` · `Pagamento` (`PagamentoPix`, `PagamentoCartao`) · `Biblioteca`
+
+---
+
+## 📚 Documentação
+
+* [Diagrama de classes](DIAGRAMACLASSES.md)
+
+---
 
 ## ⚠️ Aviso
 
