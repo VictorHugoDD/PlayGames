@@ -22,6 +22,7 @@ classDiagram
 
     class Cliente{
         -float saldo
+        -Carrinho carrinho
         +perfil() string
         +inserir_saldo(saldo) void
         +realizar_compra() bool
@@ -64,6 +65,31 @@ classDiagram
 
     }
 
+    class StatusJogo {
+        <<enumeration>>
+        PENDENTE
+        APROVADO
+        REJEITADO
+        DISPONIVEL
+        INDISPONIVEL
+
+    }
+
+    class Carrinho {
+        -List~Jogos~itens
+        +adicionar(jogo) void
+        +remover(jogo) void
+        +total() float
+        +esvaziar() void
+
+
+    }
+
+
+
+
+
+
     %% Heranças de Usuário
     Usuario <|-- Cliente
     Usuario <|-- Distribuidor
@@ -71,5 +97,8 @@ classDiagram
 
     %% Relacionamentos entre as classes
     Jogo "*" --> "1..*" Categoria : possui
+    Jogo --> StatusJogo : possui
     Distribuidor "1" --> "*" Jogo : publica
+    Cliente "1" *-- "1" Carrinho : possui
+    Carrinho "1" o-- "*" Jogo
 ```
