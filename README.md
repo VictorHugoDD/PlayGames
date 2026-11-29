@@ -105,7 +105,7 @@ O **PlayGames** é uma loja virtual fictícia de jogos digitais, inspirada em pl
 
 ## 📚 Documentação
 
-* [Diagrama de classes](DIAGRAMACLASSES.md)
+* [Diagrama de classes](https://github.com/VictorHugoDD/PlayGames/blob/main/docs/DIAGRAMACLASSES.md)
 
 ---
 
