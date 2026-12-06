@@ -96,6 +96,7 @@ O **PlayGames** é uma loja virtual fictícia de jogos digitais, inspirada em pl
 7. Todo jogo precisa ter pelo menos uma categoria.
 8. Um jogo só entra na biblioteca depois da aprovação do pagamento.
 9. Senhas nunca são armazenadas em texto puro.
+10. O pedido guarda o preço pago no momento da compra.
 
 ### 🧱 Principais Entidades
 
